@@ -1,0 +1,43 @@
+<!-- accounts/templates/accounts/signup.html -->
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link id="theme-stylesheet" rel="stylesheet" type="text/css" href="{% static 'accounts/style.css' %}">
+    <script>
+        // Apply theme immediately from localStorage to prevent FOUC
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+              <p>
+                {{ field.label_tag }}
+                {{ field }}
+                {% for error in field.errors %}
+                  <span class="error-text">{{ error }}</span>
+                {% endfor %}
+              </p>
+            {% endfor %}
+            <div>
+                <input type="checkbox" id="togglePassword">
+                <label for="togglePassword">Show Passwords</label>
+            </div>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p class="form-footer">Already have an account? <a href="{% url 'login' %}">Log in here</a>.</p>
+    </div>
+    <script src="{% static 'accounts/main.js' %}"></script>
+</body>
+</html>

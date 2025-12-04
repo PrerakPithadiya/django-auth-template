@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+
+# Environment Variables
+.env
+.env.*
+
+# Static files (if you use collectstatic into a project-level directory)
+/static/
+/media/
+
+# OS-specific
+.DS_Store
+Thumbs.db

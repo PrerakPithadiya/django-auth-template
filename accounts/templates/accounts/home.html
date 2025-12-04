@@ -1,0 +1,38 @@
+<!-- accounts/templates/accounts/home.html -->
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <link id="theme-stylesheet" rel="stylesheet" type="text/css" href="{% static 'accounts/style.css' %}">
+    <script>
+        // Apply theme immediately from localStorage to prevent FOUC
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ user.username }}!</h2>
+        <p>You are logged in.</p>
+        
+        <div class="theme-switcher-container" style="margin-bottom: 1.5rem;">
+            <label for="theme-switcher">Theme:</label>
+            <select id="theme-switcher">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </div>
+
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+    <script src="{% static 'accounts/main.js' %}"></script>
+</body>
+</html>
