@@ -2,8 +2,6 @@
 
 A minimalist Django authentication template featuring a custom user model, secure signup/login/logout functionalities, a clean, professional UI, and theme-switching capabilities (light/dark mode). Perfect as a boilerplate for new Django projects requiring robust user management.
 
-![Screenshot of the login page](https://i.imgur.com/your-image-url.png) <!-- It's highly recommended to add a screenshot of your project here. -->
-
 ## Key Features
 
 - **Custom User Model**: Built from `AbstractBaseUser` for full control and scalability.
@@ -31,36 +29,41 @@ To get this project up and running on your local machine, follow these steps.
 ### 2. Installation
 
 1.  **Clone the repository:**
+
     ```bash
     git clone https://github.com/your-username/django-auth-template.git
     cd django-auth-template
     ```
 
 2.  **Create and activate a virtual environment:**
-    *   On Windows:
-        ```bash
-        python -m venv venv
-        .\venv\Scripts\activate
-        ```
-    *   On macOS/Linux:
-        ```bash
-        python3 -m venv venv
-        source venv/bin/activate
-        ```
+
+    - On Windows:
+      ```bash
+      python -m venv venv
+      .\venv\Scripts\activate
+      ```
+    - On macOS/Linux:
+      ```bash
+      python3 -m venv venv
+      source venv/bin/activate
+      ```
 
 3.  **Install dependencies:**
-    *(Note: Make sure you have created a `requirements.txt` file by running `pip freeze > requirements.txt`)*
+    _(Note: Make sure you have created a `requirements.txt` file by running `pip freeze > requirements.txt`)_
+
     ```bash
     pip install -r requirements.txt
     ```
 
 4.  **Apply database migrations:**
+
     ```bash
     python manage.py migrate
     ```
 
 5.  **Create a superuser:**
     Follow the prompts to create an administrator account.
+
     ```bash
     python manage.py createsuperuser
     ```
@@ -71,6 +74,3 @@ To get this project up and running on your local machine, follow these steps.
     ```
 
 The application will be available at `http://127.0.0.1:8000/`. You can log in with your superuser credentials or create a new account via the signup page.
-
----
-*This project was bootstrapped with the help of the Gemini AI assistant.*

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <link id="theme-stylesheet" rel="stylesheet" type="text/css" href="{% static 'accounts/style.css' %}">
+    <script>
+        // Apply theme immediately from localStorage to prevent FOUC
+        (function() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>User Profile</h2>
+        <div>
+            {% if user_profile.avatar %}
+                <img src="{{ user_profile.avatar.url }}" alt="{{ user_profile.username }}'s avatar" style="max-width: 150px; border-radius: 50%;">
+            {% else %}
+                <img src="{% static 'accounts/default_avatar.png' %}" alt="Default avatar" style="max-width: 150px; border-radius: 50%;">
+            {% endif %}
+        </div>
+        <p><strong>Username:</strong> {{ user_profile.username }}</p>
+        <p><strong>Email:</strong> {{ user_profile.email }}</p>
+        <p><strong>Full Name:</strong> {{ user_profile.full_name|default:"Not set" }}</p>
+        <p><strong>Bio:</strong> {{ user_profile.bio|default:"No bio yet." }}</p>
+        <p><a href="{% url 'profile_edit' %}">Edit Profile</a></p>
+        <p><a href="{% url 'home' %}">Back to Home</a></p>
+    </div>
+    <script src="{% static 'accounts/main.js' %}"></script>
+</body>
+</html>

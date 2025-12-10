@@ -19,6 +19,7 @@
     <div class="container">
         <h2>Welcome, {{ user.username }}!</h2>
         <p>You are logged in.</p>
+        <p><a href="{% url 'profile' %}">View Profile</a></p>
         
         <div class="theme-switcher-container" style="margin-bottom: 1.5rem;">
             <label for="theme-switcher">Theme:</label>
